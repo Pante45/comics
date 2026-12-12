@@ -1,0 +1,18 @@
+{% extends 'comics/base.html' %}
+
+{% block titulo %}Iniciar sesión - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<h2>Iniciar sesión</h2>
+
+{% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Entrar</button>
+</form>
+{% endblock %}

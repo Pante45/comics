@@ -34,9 +34,11 @@ class ReservaAdmin(admin.ModelAdmin):
         'codigo',
         'comic',
         'nombre',
+        'correo',
         'rut',
         'cantidad',
         'fecha_reserva',
+        'usuario',
     )
     list_filter = ('comic',)
-    search_fields = ('nombre', 'rut')
+    search_fields = ('nombre', 'correo', 'rut', 'usuario__username')

@@ -6,6 +6,16 @@ La aplicación fue desarrollada con Django y permite visualizar un catálogo de 
 
 También cuenta con un panel de administración para gestionar los cómics, editoriales y reservas.
 
+## Nota de continuidad del repositorio
+
+Al inicio hubo una confusión de repositorio: parte del trabajo del taller se implementó en un repositorio nuevo en lugar de continuar directamente en este repositorio anterior. Este traspaso reúne aquí el avance acumulado antes de retomar el historial habitual. Se conserva la base de Sumativa 3, incluida su base de desarrollo SQLite y las imágenes existentes, y se integra el trabajo de cuentas y reservas.
+
+El proyecto ahora incluye registro con correo único, inicio y cierre de sesión, navegación según la sesión, reservas asociadas a la cuenta autenticada, listado de reservas propias y comprobantes que devuelven 404 si los consulta otra cuenta. Las reservas existentes de Sumativa 3 se conservan; al no tener una cuenta asociada, no aparecen en “Mis reservas” ni se pueden consultar mediante el comprobante protegido.
+
+En adelante, cada funcionalidad se continuará en un commit acotado y con la autoría repartida entre `nibaldoinacap` y la cuenta de mi compañero.
+
+La clave de Django se obtiene de `DJANGO_SECRET_KEY`; no se debe guardar una clave real en el repositorio. Para producción, configura también `DJANGO_DEBUG=False` y `DJANGO_ALLOWED_HOSTS` en el entorno del servidor. En desarrollo local se mantiene un valor de uso exclusivo para desarrollo.
+
 ## Integrantes
 
 - Nibaldo Zepeda

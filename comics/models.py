@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.db import models
 
 
@@ -54,11 +55,29 @@ class Reserva(models.Model):
         unique=True,
         editable=False,
     )
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='reservas',
+        null=True,
+        blank=True,
+    )
+    precio_unitario = models.DecimalField(
+        max_digits=10,
+        decimal_places=0,
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         verbose_name = 'Reserva'
         verbose_name_plural = 'Reservas'
-        ordering = ['-fecha_reserva']
+        ordering = ['-fecha_reserva', '-pk']
 
     def __str__(self):
         return f'{self.codigo} - {self.comic.titulo}'
+
+    @property
+    def total(self):
+        precio = self.precio_unitario or self.comic.precio
+        return precio * self.cantidad

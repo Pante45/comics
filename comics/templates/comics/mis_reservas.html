@@ -1,0 +1,22 @@
+{% extends 'comics/base.html' %}
+{% load formato %}
+
+{% block titulo %}Mis reservas - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<h2>Mis reservas</h2>
+
+{% for reserva in reservas %}
+    <article>
+        <h3>{{ reserva.comic.titulo }}</h3>
+        <p>Fecha: {{ reserva.fecha_reserva|date:"d/m/Y H:i" }}</p>
+        <p>Cantidad: {{ reserva.cantidad }}</p>
+        <p>Total: {{ reserva.total|pesos_chilenos }}</p>
+        <a href="{% url 'comprobante_reserva' reserva.codigo %}">
+            Ver comprobante
+        </a>
+    </article>
+{% empty %}
+    <p>Aún no tienes reservas.</p>
+{% endfor %}
+{% endblock %}
