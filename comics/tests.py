@@ -7,8 +7,8 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .forms import RegistroUsuarioForm, ReservaForm
-from .models import Comic, Editorial, Reserva
+from comics.forms import RegistroUsuarioForm, ReservaForm
+from comics.models import Comic, Editorial, Reserva
 
 
 class RegistroUsuarioTests(TestCase):
