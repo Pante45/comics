@@ -14,7 +14,11 @@ El proyecto ahora incluye registro con correo único, inicio y cierre de sesión
 
 En adelante, cada funcionalidad se continuará en un commit acotado y con la autoría repartida entre `nibaldoinacap` y la cuenta de mi compañero.
 
-La clave de Django se obtiene de `DJANGO_SECRET_KEY`; no se debe guardar una clave real en el repositorio. Para producción, configura también `DJANGO_DEBUG=False` y `DJANGO_ALLOWED_HOSTS` en el entorno del servidor. En desarrollo local se mantiene un valor de uso exclusivo para desarrollo.
+La clave de Django se obtiene de `DJANGO_SECRET_KEY`; no se debe guardar una clave real en el repositorio. `DJANGO_DEBUG` es `False` por defecto. En el servidor configura `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS` (nombres de host separados por comas) y `DJANGO_CSRF_TRUSTED_ORIGINS` (orígenes completos con `https://`, separados por comas). Los valores locales `localhost`, `127.0.0.1`, `http://localhost` y `http://127.0.0.1` se mantienen permitidos.
+
+WhiteNoise sirve los archivos estáticos de Django, incluido el panel de administración, cuando `DEBUG=False`. Antes de desplegar, ejecuta `python manage.py collectstatic --noinput`; Django los recopila en `staticfiles/`.
+
+Para desarrollo local, activa explícitamente el modo de depuración antes de iniciar la aplicación. En PowerShell usa `$env:DJANGO_DEBUG = "True"`; en CMD usa `set DJANGO_DEBUG=True`. El valor predeterminado es seguro (`False`) y requiere `DJANGO_SECRET_KEY`.
 
 ## Integrantes
 

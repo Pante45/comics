@@ -7,7 +7,21 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in {"1", "true", "yes"}
+
+def _environment_bool(name, *, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise ImproperlyConfigured(f"{name} must be set to a boolean value.")
+
+
+DEBUG = _environment_bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "django-insecure-local-development-only",
@@ -15,14 +29,27 @@ SECRET_KEY = os.environ.get(
 if not DEBUG and SECRET_KEY == "django-insecure-local-development-only":
     raise ImproperlyConfigured("Set DJANGO_SECRET_KEY in the server environment.")
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1",
-    ).split(",")
-    if host.strip()
-]
+ALLOWED_HOSTS = list(dict.fromkeys([
+    "localhost",
+    "127.0.0.1",
+    *(
+        host.strip()
+        for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+        if host.strip()
+    ),
+]))
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
+    "http://localhost",
+    "http://127.0.0.1",
+    *(
+        origin.strip()
+        for origin in os.environ.get(
+            "DJANGO_CSRF_TRUSTED_ORIGINS",
+            "",
+        ).split(",")
+        if origin.strip()
+    ),
+]))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -37,6 +64,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -92,6 +120,15 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
