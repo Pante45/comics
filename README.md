@@ -20,6 +20,8 @@ WhiteNoise sirve los archivos estáticos de Django, incluido el panel de adminis
 
 Para desarrollo local, activa explícitamente el modo de depuración antes de iniciar la aplicación. En PowerShell usa `$env:DJANGO_DEBUG = "True"`; en CMD usa `set DJANGO_DEBUG=True`. El valor predeterminado es seguro (`False`) y requiere `DJANGO_SECRET_KEY`.
 
+Con `DJANGO_DEBUG=True`, carga las cuentas y reservas de demostración con `python manage.py seed_demo_data`. Es idempotente: adopta las reservas antiguas cuyo correo coincide, limpia las huérfanas sin coincidencia devolviendo su stock y completa al menos dos reservas por cliente. Las cuatro cuentas de prueba (`admin`, `tienda`, `clientel` y `cliente2`) usan la contraseña `Inacap.2026`. No ejecutes este comando en producción.
+
 ## Integrantes
 
 - Nibaldo Zepeda
