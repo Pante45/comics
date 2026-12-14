@@ -1,124 +1,105 @@
-# Tienda de Cómics
+# Taller final TI3041: Tienda de cómics
 
-Proyecto realizado para la evaluación Sumativa 3 de Programación Back End.
-
-La aplicación fue desarrollada con Django y permite visualizar un catálogo de cómics, buscar por título, filtrar por editorial y realizar reservas.
-
-También cuenta con un panel de administración para gestionar los cómics, editoriales y reservas.
-
-## Nota de continuidad del repositorio
-
-Al inicio hubo una confusión de repositorio: parte del trabajo del taller se implementó en un repositorio nuevo en lugar de continuar directamente en este repositorio anterior. Este traspaso reúne aquí el avance acumulado antes de retomar el historial habitual. Se conserva la base de Sumativa 3, incluida su base de desarrollo SQLite y las imágenes existentes, y se integra el trabajo de cuentas y reservas.
-
-El proyecto ahora incluye registro con correo único, inicio y cierre de sesión, navegación según la sesión, reservas asociadas a la cuenta autenticada, listado de reservas propias y comprobantes que devuelven 404 si los consulta otra cuenta. Las reservas existentes de Sumativa 3 se conservan; al no tener una cuenta asociada, no aparecen en “Mis reservas” ni se pueden consultar mediante el comprobante protegido.
-
-En adelante, cada funcionalidad se continuará en un commit acotado y con la autoría repartida entre `nibaldoinacap` y la cuenta de mi compañero.
-
-La clave de Django se obtiene de `DJANGO_SECRET_KEY`; no se debe guardar una clave real en el repositorio. `DJANGO_DEBUG` es `False` por defecto. En el servidor configura `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS` (nombres de host separados por comas) y `DJANGO_CSRF_TRUSTED_ORIGINS` (orígenes completos con `https://`, separados por comas). Los valores locales `localhost`, `127.0.0.1`, `http://localhost` y `http://127.0.0.1` se mantienen permitidos.
-
-WhiteNoise sirve los archivos estáticos de Django, incluido el panel de administración, cuando `DEBUG=False`. Antes de desplegar, ejecuta `python manage.py collectstatic --noinput`; Django los recopila en `staticfiles/`.
-
-Para desarrollo local, activa explícitamente el modo de depuración antes de iniciar la aplicación. En PowerShell usa `$env:DJANGO_DEBUG = "True"`; en CMD usa `set DJANGO_DEBUG=True`. El valor predeterminado es seguro (`False`) y requiere `DJANGO_SECRET_KEY`.
-
-Con `DJANGO_DEBUG=True`, carga las cuentas y reservas de demostración con `python manage.py seed_demo_data`. Es idempotente: adopta las reservas antiguas cuyo correo coincide, limpia las huérfanas sin coincidencia devolviendo su stock y completa al menos dos reservas por cliente. Las cuatro cuentas de prueba (`admin`, `tienda`, `clientel` y `cliente2`) usan la contraseña `Inacap.2026`. No ejecutes este comando en producción.
+Aplicación Django para el taller de Programación Back End. Incluye la base de Sumativa 3, catálogo, cuentas del sitio, reservas, panel de administración y API REST pública y privada con JWT.
 
 ## Integrantes
 
-- Nibaldo Zepeda
-- Alexandro Pantelakos
+- Nibaldo Zepeda (`nibaldoinacap`)
+- Alexandro Pantelakos (`Pante45`)
 
-## Tecnologías utilizadas
+## Continuidad del repositorio
 
-- Python y Django
-- SQLite
-- HTML y CSS
-- Git y GitHub
+Al inicio hubo una confusión de repositorio: parte del trabajo se desarrolló en un repositorio nuevo. El avance se trasladó e integró en el repositorio anterior `Pante45/comics`, conservando la base de Sumativa 3, sus imágenes y la base de datos de desarrollo.
 
-## Requisitos para Windows
+## Ejecutar localmente
 
-- Python 3 instalado. La instalación actual fue comprobada con Python 3.14 en macOS; la configuración de ejecución de esta guía está preparada para Windows.
-- Git para Windows.
-- Conexión a Internet para descargar las dependencias la primera vez.
+Requisitos: Python 3, Git y conexión a Internet para instalar las dependencias.
 
-Verifica las instalaciones desde PowerShell o CMD:
+### macOS o Linux
 
-```powershell
-python --version
-py --version
-git --version
-pip --version
+```bash
+git clone https://github.com/Pante45/comics.git
+cd comics
+python3 -m venv .venv
+source .venv/bin/activate
+export DJANGO_DEBUG=True
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo_data
+python manage.py runserver
 ```
 
-Si `python` no funciona, prueba usar `py` en los comandos siguientes.
-
-## Clonar el proyecto
-
-Desde PowerShell o CMD:
+### Windows PowerShell
 
 ```powershell
 git clone https://github.com/Pante45/comics.git
 cd comics
-```
-
-## Crear y activar el entorno virtual en Windows
-
-PowerShell:
-
-```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Si PowerShell bloquea la activación con un error de ejecución de scripts, permite scripts de forma temporal y vuelve a intentarlo:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-
-También puedes activar el entorno desde CMD:
-
-```cmd
-py -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-Cuando el entorno esté activo, el nombre `(.venv)` debe aparecer al inicio de la línea de comandos.
-
-## Instalar dependencias y ejecutar la aplicación
-
-Con el entorno virtual activo:
-
-```powershell
-python -m pip install --upgrade pip
+$env:DJANGO_DEBUG = "True"
 python -m pip install -r requirements.txt
 python manage.py migrate
+python manage.py seed_demo_data
 python manage.py runserver
 ```
 
-Abre en el navegador:
+Abre <http://127.0.0.1:8000/>. Para salir del servidor usa `Ctrl+C`; para salir del entorno virtual ejecuta `deactivate`.
 
-```text
-http://127.0.0.1:8000/
+`DJANGO_DEBUG` es `False` por defecto. En desarrollo local se activa explícitamente como se muestra arriba; para producción configura `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` y `DJANGO_CSRF_TRUSTED_ORIGINS` desde el entorno, y mantén `DJANGO_DEBUG=False`. Los orígenes CSRF deben incluir el esquema, por ejemplo `https://tienda.ejemplo.cl`. No guardes claves reales en el repositorio.
+
+WhiteNoise sirve los archivos estáticos del panel de administración en producción. Antes de desplegar ejecuta `python manage.py collectstatic --noinput`.
+
+## Usuarios de prueba
+
+El comando `python manage.py seed_demo_data` es idempotente y está limitado a `DJANGO_DEBUG=True`. Crea o actualiza estas cuentas:
+
+| Usuario | Uso | Grupo | Contraseña |
+|---|---|---|---|
+| `admin` | Staff y superusuario | Sin grupo | `Inacap.2026` |
+| `tienda` | Staff, no superusuario | `Tienda` | `Inacap.2026` |
+| `clientel` | Cliente, sin permisos de staff | Sin grupo | `Inacap.2026` |
+| `cliente2` | Cliente, sin permisos de staff | Sin grupo | `Inacap.2026` |
+
+El comando asocia reservas históricas si el correo coincide, limpia reservas huérfanas sin coincidencia devolviendo el stock y asegura al menos dos reservas por cliente. No lo ejecutes en producción: las credenciales son únicamente para demostración local.
+
+## Pruebas y comprobaciones
+
+Con el entorno virtual activo y `DJANGO_DEBUG=True`:
+
+```bash
+python manage.py test comics
+python manage.py check
 ```
 
-Para detener el servidor presiona `Ctrl+C`. Para salir del entorno virtual:
+## API REST
 
-```powershell
-deactivate
-```
+Base local: `http://127.0.0.1:8000`. Los endpoints de lectura pública no necesitan token. Para las rutas privadas, envía `Authorization: Bearer ACCESS_TOKEN`; el token de acceso dura 30 minutos. Las muestras usan `curl` y JSON.
 
-## Errores frecuentes en Windows
+| Método | Ruta | Token | Ejemplo |
+|---|---|---|---|
+| `POST` | `/api/token/` | No; requiere usuario y contraseña | `curl -X POST http://127.0.0.1:8000/api/token/ -H 'Content-Type: application/json' -d '{"username":"clientel","password":"Inacap.2026"}'` |
+| `POST` | `/api/token/refresh/` | No; requiere un refresh token | `curl -X POST http://127.0.0.1:8000/api/token/refresh/ -H 'Content-Type: application/json' -d '{"refresh":"REFRESH_TOKEN"}'` |
+| `GET` | `/api/editoriales/` | No | `curl http://127.0.0.1:8000/api/editoriales/` |
+| `GET` | `/api/comics/` | No | `curl 'http://127.0.0.1:8000/api/comics/?editorial=1&buscar=batman'` |
+| `GET` | `/api/comics/{id}/` | No | `curl http://127.0.0.1:8000/api/comics/1/` |
+| `GET` | `/api/reservas/` | Sí; JWT | `curl http://127.0.0.1:8000/api/reservas/ -H 'Authorization: Bearer ACCESS_TOKEN'` |
+| `GET` | `/api/reservas/{id}/` | Sí; JWT | `curl http://127.0.0.1:8000/api/reservas/1/ -H 'Authorization: Bearer ACCESS_TOKEN'` |
+| `POST` | `/api/reservas/` | Sí; JWT | `curl -X POST http://127.0.0.1:8000/api/reservas/ -H 'Authorization: Bearer ACCESS_TOKEN' -H 'Content-Type: application/json' -d '{"comic":1,"rut":"11.111.111-1","cantidad":1}'` |
+| `PATCH` | `/api/comics/{id}/` | Sí; JWT de staff | `curl -X PATCH http://127.0.0.1:8000/api/comics/1/ -H 'Authorization: Bearer ACCESS_TOKEN' -H 'Content-Type: application/json' -d '{"precio":"7000","stock":5,"disponible":true}'` |
+| `DELETE` | `/api/comics/{id}/` | No | `curl -X DELETE http://127.0.0.1:8000/api/comics/1/` |
+| `DELETE` | `/api/reservas/{id}/` | Sí; JWT | `curl -X DELETE http://127.0.0.1:8000/api/reservas/1/ -H 'Authorization: Bearer ACCESS_TOKEN'` |
 
-- `ModuleNotFoundError: No module named 'django'`: Django no está instalado o el entorno virtual no está activo.
-- `python` no se reconoce: instala Python desde python.org y selecciona **Add Python to PATH**, o usa `py`.
-- PowerShell no permite activar el entorno: usa el comando de `Set-ExecutionPolicy` indicado arriba o abre CMD.
-- Error al instalar una versión: instala primero una versión compatible de Python y vuelve a crear el entorno virtual:
+### Detalles y respuestas
 
-```powershell
-deactivate
-Remove-Item -Recurse -Force .venv
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+- `GET /api/comics/` solo lista cómics disponibles. Los filtros `editorial` y `buscar` por título se pueden combinar. La respuesta incluye editorial, precio, stock, estado y URL absoluta de portada.
+- El detalle de un cómic no disponible o inexistente responde `404`. El staff autenticado también puede consultar cómics no disponibles.
+- La lista de reservas contiene solo las del usuario autenticado; consultar el ID de otra cuenta responde `404`.
+- Al crear una reserva se envían `comic` (ID), `rut` y `cantidad`. El nombre, correo y dueño se toman de la cuenta del token. Se valida RUT, cantidad de 1 a 3, disponibilidad y stock; fallos responden `400` con detalle y el stock se descuenta al crearla.
+- Un token ausente o vencido en rutas privadas responde `401`; un usuario autenticado que no es staff recibe `403` al intentar `PATCH` de un cómic.
+- `PATCH` permite cambiar `precio`, `stock` y/o `disponible`. No se permite `PUT`, crear cómics por API ni eliminar cómics o reservas; esos intentos de escritura no soportados responden `405`.
+- `POST /api/token/` devuelve `access` y `refresh`. Envía el `refresh` a `/api/token/refresh/` para obtener un nuevo acceso.
+- No existe ruta de detalle para editoriales; la API expone su listado.
+
+## URL pública HTTPS
+
+**Pendiente de despliegue/verificación.** La URL pública se agregará aquí cuando la aplicación esté publicada con HTTPS.
