@@ -51,6 +51,8 @@ Con `DJANGO_DEBUG=False`, el proyecto activa por defecto el redireccionamiento H
 
 WhiteNoise sirve los archivos estáticos del panel de administración en producción. Antes de desplegar ejecuta `python manage.py collectstatic --noinput`.
 
+El `Procfile` inicia `config.wsgi:application` con Gunicorn y usa el puerto `PORT` proporcionado por la plataforma. Configura TLS/HTTPS en el proxy o plataforma de despliegue y habilita `DJANGO_SECURE_PROXY_SSL_HEADER=True` solo si ese proxy confiable informa `X-Forwarded-Proto`.
+
 ## Usuarios de prueba
 
 El comando `python manage.py seed_demo_data` es idempotente y está limitado a `DJANGO_DEBUG=True`. Crea o actualiza estas cuentas:
