@@ -47,6 +47,8 @@ Abre <http://127.0.0.1:8000/>. Para salir del servidor usa `Ctrl+C`; para salir 
 
 `DJANGO_DEBUG` es `False` por defecto. En desarrollo local se activa explícitamente como se muestra arriba; para producción configura `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` y `DJANGO_CSRF_TRUSTED_ORIGINS` desde el entorno, y mantén `DJANGO_DEBUG=False`. Los orígenes CSRF deben incluir el esquema, por ejemplo `https://tienda.ejemplo.cl`. No guardes claves reales en el repositorio.
 
+Con `DJANGO_DEBUG=False`, el proyecto activa por defecto el redireccionamiento HTTPS, HSTS por un año y cookies `SESSION_COOKIE_SECURE`/`CSRF_COOKIE_SECURE`. Se pueden ajustar mediante `DJANGO_SECURE_SSL_REDIRECT`, `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS`, `DJANGO_SECURE_HSTS_PRELOAD`, `DJANGO_SESSION_COOKIE_SECURE` y `DJANGO_CSRF_COOKIE_SECURE`. Los valores HSTS de subdominios y preload permanecen desactivados por defecto; habilítalos solo si todos los subdominios están preparados para HTTPS. Si la aplicación está detrás de un proxy inverso confiable que envía `X-Forwarded-Proto: https`, configura `DJANGO_SECURE_PROXY_SSL_HEADER=True` para que Django reconozca HTTPS. No confíes ese encabezado si el proxy no lo controla.
+
 WhiteNoise sirve los archivos estáticos del panel de administración en producción. Antes de desplegar ejecuta `python manage.py collectstatic --noinput`.
 
 ## Usuarios de prueba

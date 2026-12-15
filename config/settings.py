@@ -21,6 +21,24 @@ def _environment_bool(name, *, default):
     raise ImproperlyConfigured(f"{name} must be set to a boolean value.")
 
 
+def _environment_int(name, *, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    try:
+        parsed = int(value)
+    except ValueError as error:
+        raise ImproperlyConfigured(
+            f"{name} must be set to a non-negative integer."
+        ) from error
+    if parsed < 0:
+        raise ImproperlyConfigured(
+            f"{name} must be set to a non-negative integer."
+        )
+    return parsed
+
+
 DEBUG = _environment_bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
@@ -50,6 +68,32 @@ CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
         if origin.strip()
     ),
 ]))
+SECURE_SSL_REDIRECT = _environment_bool(
+    "DJANGO_SECURE_SSL_REDIRECT",
+    default=not DEBUG,
+)
+SECURE_HSTS_SECONDS = _environment_int(
+    "DJANGO_SECURE_HSTS_SECONDS",
+    default=31536000 if not DEBUG else 0,
+)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = _environment_bool(
+    "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS",
+    default=False,
+)
+SECURE_HSTS_PRELOAD = _environment_bool(
+    "DJANGO_SECURE_HSTS_PRELOAD",
+    default=False,
+)
+SESSION_COOKIE_SECURE = _environment_bool(
+    "DJANGO_SESSION_COOKIE_SECURE",
+    default=not DEBUG,
+)
+CSRF_COOKIE_SECURE = _environment_bool(
+    "DJANGO_CSRF_COOKIE_SECURE",
+    default=not DEBUG,
+)
+if _environment_bool("DJANGO_SECURE_PROXY_SSL_HEADER", default=False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
