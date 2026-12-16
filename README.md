@@ -106,4 +106,4 @@ Base local: `http://127.0.0.1:8000`. Los endpoints de lectura pública no necesi
 
 ## URL pública HTTPS
 
-**https://nibaldozepeda.pythonanywhere.com** (PythonAnywhere, con HTTPS). Panel en  y APIs bajo .
+**https://nibaldozepeda.pythonanywhere.com** (PythonAnywhere, con HTTPS). Panel en `/admin/` y APIs bajo `/api/`.
