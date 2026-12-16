@@ -107,3 +107,12 @@ Base local: `http://127.0.0.1:8000`. Los endpoints de lectura pública no necesi
 ## URL pública HTTPS
 
 **https://nibaldozepeda.pythonanywhere.com** (PythonAnywhere, con HTTPS). Panel en `/admin/` y APIs bajo `/api/`.
+
+## Reparto del trabajo
+
+Trabajamos en pareja, en sesiones conjuntas y repartiendo tareas.
+
+- **Alexandro Pantelakos (`Pante45`):** en la Sumativa 3, configuración inicial, panel de administración, catálogo con búsqueda y filtro, detalle, plantilla base, formulario de reserva con validación de RUT, control de stock y comprobante. En el taller, variables de entorno, hosts, CSRF y estáticos para producción, usuarios y datos de prueba, y la revisión y orientación de las demás funcionalidades.
+- **Nibaldo Zepeda (`nibaldoinacap`):** en la Sumativa 3, modelos y portadas. En el taller, cuentas de usuario y reservas asociadas, API pública y privada con JWT, configuración HTTPS, despliegue en PythonAnywhere y documentación.
+
+Parte del trabajo del taller se programó en sesiones conjuntas desde la cuenta de Nibaldo; esos commits incluyen a Alexandro como coautor (`Co-authored-by`).
