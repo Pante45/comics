@@ -16,3 +16,7 @@ Las decisiones, resultados y cambios se contrastaron con el código existente y 
 ## Nota sobre el traspaso entre repositorios
 
 Al inicio hubo una confusión de repositorio: una parte del trabajo se realizó en un repositorio nuevo (`nibaldoinacap/taller-final-comics-ti3041`) en vez de continuar directamente en el repositorio anterior. Con apoyo de IA, ese avance se trasladó e integró en `Pante45/comics`, conservando la base funcional de Sumativa 3, sus imágenes y la base de datos de desarrollo. Después del traspaso, las funcionalidades se continuaron en commits separados en el repositorio anterior.
+
+## Claude (Claude Code), apoyo en el despliegue
+
+En la etapa final usamos Claude para: revisar qué faltaba según el enunciado, detectar que el usuario de prueba estaba como `clientel` en vez de `cliente1`, guiar el despliegue en PythonAnywhere (entorno virtual, archivos estáticos y de medios, archivo WSGI con variables de entorno y Force HTTPS), diagnosticar el error de despliegue causado por la falta de `comics/__init__.py`, y verificar con un script de pruebas la aplicación publicada (sitio, sesión, comprobantes ajenos, API pública y API privada con JWT). Los comandos y cambios los ejecutamos y revisamos nosotros.
