@@ -31,7 +31,7 @@ CUENTAS_DEMO = (
         "group": "Tienda",
     },
     {
-        "username": "clientel",
+        "username": "cliente1",
         "email": "prueba@gmail.com",
         "first_name": "Prueba",
         "is_staff": False,
@@ -87,7 +87,7 @@ class Command(BaseCommand):
 
         adopted, cleaned = self._resolve_orphan_reservations(users)
         created_reservations = 0
-        for username in ("clientel", "cliente2"):
+        for username in ("cliente1", "cliente2"):
             created_reservations += self._complete_customer_reservations(
                 users[username],
             )

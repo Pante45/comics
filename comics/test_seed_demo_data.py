@@ -53,16 +53,16 @@ class SeedDemoDataTests(TestCase):
         User = get_user_model()
         users = {user.username: user for user in User.objects.all()}
         tienda_group = Group.objects.get(name="Tienda")
-        self.assertEqual(set(users), {"admin", "tienda", "clientel", "cliente2"})
+        self.assertEqual(set(users), {"admin", "tienda", "cliente1", "cliente2"})
         self.assertTrue(users["admin"].is_staff)
         self.assertTrue(users["admin"].is_superuser)
         self.assertEqual(list(users["admin"].groups.all()), [])
         self.assertTrue(users["tienda"].is_staff)
         self.assertFalse(users["tienda"].is_superuser)
         self.assertEqual(list(users["tienda"].groups.all()), [tienda_group])
-        for username in ("admin", "tienda", "clientel", "cliente2"):
+        for username in ("admin", "tienda", "cliente1", "cliente2"):
             self.assertTrue(users[username].check_password("Inacap.2026"))
-        for username in ("clientel", "cliente2"):
+        for username in ("cliente1", "cliente2"):
             self.assertFalse(users[username].is_staff)
             self.assertFalse(users[username].is_superuser)
             self.assertGreaterEqual(
@@ -70,7 +70,7 @@ class SeedDemoDataTests(TestCase):
                 2,
             )
 
-        self.assertEqual(Reserva.objects.get(pk=matching.pk).usuario, users["clientel"])
+        self.assertEqual(Reserva.objects.get(pk=matching.pk).usuario, users["cliente1"])
         self.assertFalse(Reserva.objects.filter(pk=unmatched.pk).exists())
         self.assertFalse(Reserva.objects.filter(usuario__isnull=True).exists())
         self.assertEqual(
@@ -88,5 +88,5 @@ class SeedDemoDataTests(TestCase):
             call_command("seed_demo_data", stdout=StringIO(), stderr=StringIO())
 
         self.assertFalse(
-            get_user_model().objects.filter(username="clientel").exists()
+            get_user_model().objects.filter(username="cliente1").exists()
         )

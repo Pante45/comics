@@ -61,7 +61,7 @@ El comando `python manage.py seed_demo_data` es idempotente y está limitado a `
 |---|---|---|---|
 | `admin` | Staff y superusuario | Sin grupo | `Inacap.2026` |
 | `tienda` | Staff, no superusuario | `Tienda` | `Inacap.2026` |
-| `clientel` | Cliente, sin permisos de staff | Sin grupo | `Inacap.2026` |
+| `cliente1` | Cliente, sin permisos de staff | Sin grupo | `Inacap.2026` |
 | `cliente2` | Cliente, sin permisos de staff | Sin grupo | `Inacap.2026` |
 
 El comando asocia reservas históricas si el correo coincide, limpia reservas huérfanas sin coincidencia devolviendo el stock y asegura al menos dos reservas por cliente. No lo ejecutes en producción: las credenciales son únicamente para demostración local.
@@ -81,7 +81,7 @@ Base local: `http://127.0.0.1:8000`. Los endpoints de lectura pública no necesi
 
 | Método | Ruta | Token | Ejemplo |
 |---|---|---|---|
-| `POST` | `/api/token/` | No; requiere usuario y contraseña | `curl -X POST http://127.0.0.1:8000/api/token/ -H 'Content-Type: application/json' -d '{"username":"clientel","password":"Inacap.2026"}'` |
+| `POST` | `/api/token/` | No; requiere usuario y contraseña | `curl -X POST http://127.0.0.1:8000/api/token/ -H 'Content-Type: application/json' -d '{"username":"cliente1","password":"Inacap.2026"}'` |
 | `POST` | `/api/token/refresh/` | No; requiere un refresh token | `curl -X POST http://127.0.0.1:8000/api/token/refresh/ -H 'Content-Type: application/json' -d '{"refresh":"REFRESH_TOKEN"}'` |
 | `GET` | `/api/editoriales/` | No | `curl http://127.0.0.1:8000/api/editoriales/` |
 | `GET` | `/api/comics/` | No | `curl 'http://127.0.0.1:8000/api/comics/?editorial=1&buscar=batman'` |
